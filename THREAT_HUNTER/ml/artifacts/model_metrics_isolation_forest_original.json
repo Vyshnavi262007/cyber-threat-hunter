@@ -1,0 +1,18 @@
+{
+  "accuracy": 0.8153586417107413,
+  "precision": 0.5179023230851798,
+  "recall": 0.04759936205345504,
+  "f1_score": 0.08718566480951664,
+  "roc_auc": 0.863410742844368,
+  "threshold": 0.6117420880088811,
+  "threshold_rule": "Predict the positive class (attack) when the anomaly score is strictly greater than the threshold. The threshold is the (1 - target_fpr) quantile of benign training anomaly scores (target_fpr=0.01).",
+  "training_samples": 200000,
+  "evaluation_samples": 2298185,
+  "benign_evaluation_samples": 1872444,
+  "attack_evaluation_samples": 425741,
+  "dataset_name": "CICIDS2017",
+  "training_method": "Isolation Forest trained on benign CICIDS2017 flows only. Labels are used only to select those training rows and to build evaluation ground truth. Labels are not model input features.",
+  "evaluation_method": "Held-out benign flows and attack flows excluded from training. ROC-AUC uses continuous anomaly scores. Accuracy, precision, recall, and F1-score use the existing threshold rule, with attack as the positive class.",
+  "timestamp_utc": "2026-10-30T09:44:20Z",
+  "limitations": "Offline CICIDS2017 metrics do not prove real-world zero-day detection performance. An anomaly means unusual behavior versus benign training flows, not confirmation of an attack. The threshold is set from benign training scores, so precision and accuracy depend on the evaluation mix. Attacks that resemble normal traffic can be missed, and rare legitimate traffic can be flagged."
+}

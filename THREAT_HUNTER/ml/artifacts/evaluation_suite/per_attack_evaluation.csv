@@ -1,0 +1,13 @@
+model,attack_category,records,true_positives,false_negatives,precision,recall,f1_score,reliable,poor_detection
+HistGradientBoosting,DoS Hulk,80,80,0,1.0,1.0,1.0,True,False
+HistGradientBoosting,PortScan,30,30,0,1.0,1.0,1.0,True,False
+HistGradientBoosting,SSH-Patator,8,8,0,1.0,1.0,1.0,False,False
+RandomForest,DoS Hulk,80,80,0,1.0,1.0,1.0,True,False
+RandomForest,PortScan,30,30,0,1.0,1.0,1.0,True,False
+RandomForest,SSH-Patator,8,8,0,1.0,1.0,1.0,False,False
+ExtraTrees,DoS Hulk,80,80,0,0.9876543209876543,1.0,0.9937888198757764,True,False
+ExtraTrees,PortScan,30,30,0,0.967741935483871,1.0,0.9836065573770492,True,False
+ExtraTrees,SSH-Patator,8,8,0,0.8888888888888888,1.0,0.9411764705882353,False,False
+IsolationForest,DoS Hulk,80,80,0,0.9876543209876543,1.0,0.9937888198757764,True,False
+IsolationForest,PortScan,30,30,0,0.967741935483871,1.0,0.9836065573770492,True,False
+IsolationForest,SSH-Patator,8,7,1,0.875,0.875,0.875,False,False

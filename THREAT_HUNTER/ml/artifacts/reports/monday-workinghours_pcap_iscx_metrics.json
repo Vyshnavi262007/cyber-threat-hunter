@@ -1,0 +1,31 @@
+{
+  "dataset_name": "Monday-WorkingHours.pcap_ISCX.csv",
+  "dataset_type": "benign_only",
+  "total_flows": 502650,
+  "benign_flows": 502650,
+  "attack_flows": 0,
+  "training_samples": 200000,
+  "held_out_benign_samples": 302650,
+  "false_positives": 3064,
+  "false_positive_rate": 0.010123905501404263,
+  "attacks_detected": 0,
+  "threshold": 0.6019303120125866,
+  "target_fpr": 0.01,
+  "metrics": {
+    "accuracy": null,
+    "precision": null,
+    "recall": null,
+    "f1_score": null,
+    "roc_auc": null
+  },
+  "evaluation_method": "This CSV contains no attack flows. Only held-out benign false-positive evaluation is possible. Attack classification metrics are unavailable.",
+  "per_class": {
+    "BENIGN": {
+      "flows": 502650,
+      "flagged_pct": 1.01,
+      "median_score": 0.3523
+    }
+  },
+  "timestamp_utc": "2026-10-30T09:56:14Z",
+  "limitations": "Anomaly detection does not confirm an attack. Results on CICIDS2017 do not prove real-world zero-day detection performance. Individual CSV results are not directly comparable to a combined held-out evaluation."
+}

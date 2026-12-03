@@ -1,0 +1,9 @@
+# Install with:  pip install -r requirements-optional.txt     (setup_windows.bat offers this)
+scapy>=2.5                      # live packet capture on Windows (needs Npcap) / Linux (libpcap). Without it Linux uses a built-in raw socket.
+google-genai>=1.0               # Gemini explanations (official Google Gen AI SDK); needs GEMINI_API_KEY
+boto3>=1.34,<2                  # AWS CloudWatch Logs (VPC Flow Logs)
+azure-monitor-query>=1.3        # Azure Log Analytics
+azure-identity>=1.15
+google-cloud-logging>=3.9       # Google Cloud Logging (VPC Flow Logs)
+imbalanced-learn>=0.12       # optional train-only SMOTE comparison in model evaluation
+shap>=0.45                   # optional TreeSHAP for compatible tree models

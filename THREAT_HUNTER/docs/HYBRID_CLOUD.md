@@ -1,0 +1,8 @@
+# Hybrid cloud
+Common event schema: `{provider,event_time,source_ip,destination_ip,source_port,destination_port,protocol,packets,bytes,action,duration_seconds,raw_ref}` (`integrations/cloud/providers.py::make_event`; invalid IPs rejected). Events are stored (`CloudEvent`), logged (`CloudLog`), analysed by the rule-based agents (ML not applicable) and produce `mode=cloud` alerts. Local monitoring works with no credentials.
+State machine: `not_configured` (env missing) → `configured_untested` → `connected` (only after a successful test < 1 h old) / `error`.
+* **AWS**: `AWS_REGION`, `AWS_VPC_FLOW_LOG_GROUP` (+ optional stream); credentials from the standard chain; IAM: `sts:GetCallerIdentity`, `logs:DescribeLogGroups`, `logs:FilterLogEvents`. `pip install boto3`.
+* **Azure**: `AZURE_LOG_ANALYTICS_WORKSPACE_ID`; `DefaultAzureCredential` (managed identity / `az login` / client secret env); role *Log Analytics Reader*; optional `AZURE_FLOW_LOG_QUERY` (KQL). `pip install azure-monitor-query azure-identity`. The default KQL table/column names (`NTANetAnalytics`) must be checked against your workspace.
+* **GCP**: `GCP_PROJECT_ID`; Application Default Credentials; role *Logs Viewer*; optional `GCP_FLOW_LOG_FILTER`. `pip install google-cloud-logging`.
+Ingest without SDKs: `POST /api/cloud/ingest/` (normalised events, or `aws_lines` in VPC flow-log v2 format).
+**Test status: no provider was exercised against a real cloud account.** Unit/integration tests cover the normalisers, status machine, import, analysis and alerting with mocked events. Test procedure: configure env, press *Test connection*, then *Sync events*, confirm events in *Imported events*.

@@ -1,0 +1,35 @@
+from django.urls import path
+
+from . import views as v
+
+urlpatterns = [
+    path("auth/login/", v.LoginView.as_view()), path("auth/logout/", v.LogoutView.as_view()), path("auth/me/", v.MeView.as_view()),
+    path("overview/", v.OverviewView.as_view()), path("settings/", v.SettingsView.as_view()), path("audit/", v.AuditLogView.as_view()),
+    path("datasets/", v.DatasetListView.as_view()), path("datasets/server-files/", v.ServerFilesView.as_view()),
+    path("datasets/<int:pk>/", v.DatasetDetailView.as_view()), path("datasets/<int:pk>/process/", v.DatasetProcessView.as_view()),
+    path("jobs/", v.JobListView.as_view()), path("jobs/<int:pk>/", v.JobDetailView.as_view()),
+    path("jobs/<int:pk>/cancel/", v.JobCancelView.as_view()), path("jobs/<int:pk>/export/", v.JobExportView.as_view()),
+    path("flows/", v.FlowListView.as_view()), path("predict/", v.PredictView.as_view()),
+    path("models/", v.ModelsView.as_view()), path("model-evaluation/", v.ModelEvaluationView.as_view()),
+    path("model-evaluations/<int:pk>/", v.ModelEvaluationDetailView.as_view()),
+    path("model-evaluations/<int:pk>/export/", v.ModelEvaluationExportView.as_view()),
+    path("model-evaluations/compare/", v.ModelEvaluationCompareView.as_view()), path("models/compare/", v.ModelVersionCompareView.as_view()),
+    path("xai/explanations/", v.ExplainPredictionView.as_view()), path("threat-intel/lookup/", v.ThreatIntelLookupView.as_view()),
+    path("agents/", v.AgentsView.as_view(), name="agent-status"), path("agents/run/", v.RunAgentsView.as_view(), name="run-agents"),
+    path("agents/executions/", v.ExecutionListView.as_view()), path("agents/executions/<int:pk>/", v.ExecutionDetailView.as_view()),
+    path("threat-alerts/", v.AlertListView.as_view()), path("threat-alerts/<int:pk>/", v.AlertDetailView.as_view()),
+    path("threat-alerts/<int:pk>/transition/", v.AlertTransitionView.as_view()), path("exports/alerts/", v.AlertsExportView.as_view()),
+    path("investigations/", v.InvestigationListView.as_view()), path("investigations/<int:pk>/", v.InvestigationDetailView.as_view()),
+    path("investigations/<int:pk>/notes/", v.InvestigationNoteView.as_view()), path("investigations/<int:pk>/rerun/", v.InvestigationRerunView.as_view()),
+    path("investigations/<int:pk>/report/", v.InvestigationReportView.as_view()),
+    path("monitoring/capabilities/", v.MonitoringCapabilitiesView.as_view()), path("monitoring/interfaces/", v.MonitoringInterfacesView.as_view()),
+    path("monitoring/start/", v.MonitoringStartView.as_view()), path("monitoring/stop/", v.MonitoringStopView.as_view()),
+    path("monitoring/status/", v.MonitoringStatusView.as_view()), path("monitoring/sessions/", v.MonitoringSessionsView.as_view()),
+    path("monitoring/live-alerts/", v.LiveAlertsView.as_view()), path("monitoring/stream/", v.MonitoringStreamView.as_view()),
+    path("cloud/providers/", v.CloudProvidersView.as_view()), path("cloud/ingest/", v.CloudIngestView.as_view()),
+    path("cloud/events/", v.CloudEventsView.as_view()), path("cloud/logs/", v.CloudLogsView.as_view()),
+    path("cloud/<str:provider>/test/", v.CloudTestView.as_view()), path("cloud/<str:provider>/sync/", v.CloudSyncView.as_view()),
+    path("gemini/status/", v.GeminiStatusView.as_view()), path("gemini/assist/", v.GeminiAssistView.as_view()),
+    path("gemini/conversations/", v.GeminiConversationListView.as_view()), path("gemini/conversations/<int:pk>/", v.GeminiConversationDetailView.as_view()),
+    path("gemini/conversations/<int:pk>/messages/", v.GeminiMessageView.as_view()), path("gemini/conversations/<int:pk>/retry/", v.GeminiRetryView.as_view()),
+]

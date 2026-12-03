@@ -1,0 +1,7 @@
+# ML methodology
+Features: 21 behavioural features from 22 raw CICIDS columns (`ml/features.py`); identical builder for CSV rows and live flows. Cleaning drops non-finite rows (counted); negatives clipped, inf/NaN removed. Trees are scale-invariant, so no scaler is used (documented in the model bundle).
+**Split (leakage control):** per (file, label) group, rows in file order are cut 60/20/20 into train/validation/test (blocked chronological; assumes CSV order ≈ time). Random shuffling would put near-identical neighbouring flows in train and test. Training subset is capped (benign 250k, per attack 40k); validation/test keep the real distribution (test = 499,646 flows).
+**Threshold:** smallest validation score whose benign FPR ≤ 1 %; never tuned on test. **Selection:** highest validation PR-AUC. **Unsupervised:** Isolation Forest is fitted on benign rows only; attack labels are never used to train it.
+**Imbalance:** attack share overall ≈ 17 %; per-attack counts in `evaluation_report.json`; class weights used; tiny classes (Heartbleed 3, SQL injection 5, Infiltration 8 test flows) are flagged "unreliable (n<30)".
+Supervised score = 1 − P(benign): a ranking score, **not** a calibrated probability. Reproduce: `train_model.bat` (resumable checkpoints; takes several minutes on a single CPU, longer if features must be built first).
+Files: `ml/train_supervised.py`, `ml/evaluation.py`, `ml/service.py`, artifacts in `ml/artifacts/` (`supervised_model.joblib` 0.4 MB, `evaluation_report.json`, `model_metrics.json`, `reference_stats.json`).

@@ -1,0 +1,1836 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-03T13:38:56Z",
+  "dataset": {
+    "name": "sample_flows_with_ips.csv",
+    "sha256": "259d75e1be2fd6d79fa1e63c09ddbefa69cefa01ce4cdde4fac3e361b0f1de50",
+    "rows": 750,
+    "n_features": 21,
+    "features": [
+      "flow_duration_s",
+      "total_packets",
+      "total_bytes",
+      "packets_per_sec",
+      "bytes_per_sec",
+      "fwd_bwd_pkt_ratio",
+      "fwd_bwd_byte_ratio",
+      "avg_packet_size",
+      "packet_size_std",
+      "iat_mean_ms",
+      "iat_std_ms",
+      "iat_max_s",
+      "syn_per_packet",
+      "rst_per_packet",
+      "fin_per_packet",
+      "psh_per_packet",
+      "ack_per_packet",
+      "init_win_fwd",
+      "init_win_bwd",
+      "active_mean_s",
+      "idle_mean_s"
+    ],
+    "class_counts": {
+      "DoS Hulk": 400,
+      "BENIGN": 160,
+      "PortScan": 150,
+      "SSH-Patator": 40
+    }
+  },
+  "split": {
+    "mode": "stratified",
+    "seed": 42,
+    "val_size": 0.2,
+    "test_size": 0.2,
+    "train_rows": 450,
+    "val_rows": 150,
+    "test_rows": 150
+  },
+  "overlap_checks": {
+    "train_val_duplicate_rows": 120,
+    "train_test_duplicate_rows": 118,
+    "val_test_duplicate_rows": 118,
+    "highly_correlated_pairs_train": [
+      [
+        "flow_duration_s",
+        "total_packets",
+        0.9801
+      ],
+      [
+        "flow_duration_s",
+        "total_bytes",
+        0.9815
+      ],
+      [
+        "flow_duration_s",
+        "active_mean_s",
+        1.0
+      ],
+      [
+        "total_packets",
+        "psh_per_packet",
+        0.9855
+      ],
+      [
+        "total_packets",
+        "active_mean_s",
+        0.9801
+      ],
+      [
+        "total_bytes",
+        "active_mean_s",
+        0.9815
+      ],
+      [
+        "packets_per_sec",
+        "rst_per_packet",
+        0.9995
+      ],
+      [
+        "iat_std_ms",
+        "iat_max_s",
+        0.9822
+      ],
+      [
+        "init_win_fwd",
+        "init_win_bwd",
+        0.9998
+      ]
+    ],
+    "corr_threshold": 0.98
+  },
+  "environment": {
+    "scikit_learn": "1.8.0",
+    "numpy": "2.4.4"
+  },
+  "threshold_selection": {
+    "method": "max_f1",
+    "selected_on": "validation only",
+    "test_set_used_for_selection": false
+  },
+  "metric_semantics": {
+    "supervised": "HistGradientBoosting/RandomForest/ExtraTrees use labels in training; score = P(attack).",
+    "anomaly": "IsolationForest is trained on benign train rows only (no labels); score = -score_samples; binary prediction = score > validation-selected threshold.",
+    "binary_task": "positive class = any non-benign label"
+  },
+  "models": {
+    "HistGradientBoosting": {
+      "kind": "supervised",
+      "status": "evaluated",
+      "model_version": "HistGradientBoosting-11e55bd636",
+      "dataset_size": 750,
+      "n_features": 21,
+      "training_time_s": 0.036446140000009564,
+      "training_rows_used": 450,
+      "prediction_time_s_test": 0.0017991729999948802,
+      "prediction_time_per_row_ms": 0.011994486666632534,
+      "threshold": {
+        "method": "max_f1",
+        "threshold": 0.0011958654122080025,
+        "validation_metrics": {
+          "threshold": 0.0011958654122080025,
+          "n": 150,
+          "n_attack": 118,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "confusion_matrix": {
+            "tn": 32,
+            "fp": 0,
+            "fn": 0,
+            "tp": 118
+          },
+          "f1_score": 1.0,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        },
+        "note": null,
+        "params": {
+          "min_recall": 0.9,
+          "min_precision": 0.9,
+          "target_fpr": 0.01
+        }
+      },
+      "train": {
+        "threshold": 0.0011958654122080025,
+        "n": 450,
+        "n_attack": 354,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 96,
+          "fp": 0,
+          "fn": 0,
+          "tp": 354
+        },
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      "validation": {
+        "threshold": 0.0011958654122080025,
+        "n": 150,
+        "n_attack": 118,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 32,
+          "fp": 0,
+          "fn": 0,
+          "tp": 118
+        },
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      "test": {
+        "threshold": 0.0011958654122080025,
+        "n": 150,
+        "n_attack": 118,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 32,
+          "fp": 0,
+          "fn": 0,
+          "tp": 118
+        },
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      "curves_test": {
+        "roc": {
+          "fpr": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pr": {
+          "precision": [
+            0.7866666666666666,
+            1.0,
+            1.0
+          ],
+          "recall": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "per_attack_test": {
+        "DoS Hulk": {
+          "records": 80,
+          "true_positives": 80,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "reliable": true,
+          "poor_detection": false
+        },
+        "PortScan": {
+          "records": 30,
+          "true_positives": 30,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "reliable": true,
+          "poor_detection": false
+        },
+        "SSH-Patator": {
+          "records": 8,
+          "true_positives": 8,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "reliable": false,
+          "poor_detection": false
+        }
+      },
+      "feature_importance_native": null,
+      "feature_importance_permutation_validation": {
+        "method": "permutation_pr_auc_drop",
+        "features": [
+          {
+            "rank": 1,
+            "feature": "bytes_per_sec",
+            "importance": 0.22386134252609402,
+            "relative_importance": 1.0
+          },
+          {
+            "rank": 2,
+            "feature": "flow_duration_s",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 3,
+            "feature": "total_bytes",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 4,
+            "feature": "total_packets",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 5,
+            "feature": "packets_per_sec",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 6,
+            "feature": "fwd_bwd_pkt_ratio",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 7,
+            "feature": "fwd_bwd_byte_ratio",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 8,
+            "feature": "avg_packet_size",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 9,
+            "feature": "packet_size_std",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 10,
+            "feature": "iat_mean_ms",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 11,
+            "feature": "iat_std_ms",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 12,
+            "feature": "iat_max_s",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 13,
+            "feature": "syn_per_packet",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 14,
+            "feature": "rst_per_packet",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 15,
+            "feature": "fin_per_packet",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 16,
+            "feature": "psh_per_packet",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 17,
+            "feature": "ack_per_packet",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 18,
+            "feature": "init_win_fwd",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 19,
+            "feature": "init_win_bwd",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 20,
+            "feature": "active_mean_s",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 21,
+            "feature": "idle_mean_s",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          }
+        ]
+      }
+    },
+    "RandomForest": {
+      "kind": "supervised",
+      "status": "evaluated",
+      "model_version": "RandomForest-d41cda7b4f",
+      "dataset_size": 750,
+      "n_features": 21,
+      "training_time_s": 0.052833159000016394,
+      "training_rows_used": 450,
+      "prediction_time_s_test": 0.0033333720000143785,
+      "prediction_time_per_row_ms": 0.022222480000095857,
+      "threshold": {
+        "method": "max_f1",
+        "threshold": 0.05879120879120879,
+        "validation_metrics": {
+          "threshold": 0.05879120879120879,
+          "n": 150,
+          "n_attack": 118,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "confusion_matrix": {
+            "tn": 32,
+            "fp": 0,
+            "fn": 0,
+            "tp": 118
+          },
+          "f1_score": 1.0,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        },
+        "note": null,
+        "params": {
+          "min_recall": 0.9,
+          "min_precision": 0.9,
+          "target_fpr": 0.01
+        }
+      },
+      "train": {
+        "threshold": 0.05879120879120879,
+        "n": 450,
+        "n_attack": 354,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 96,
+          "fp": 0,
+          "fn": 0,
+          "tp": 354
+        },
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      "validation": {
+        "threshold": 0.05879120879120879,
+        "n": 150,
+        "n_attack": 118,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 32,
+          "fp": 0,
+          "fn": 0,
+          "tp": 118
+        },
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      "test": {
+        "threshold": 0.05879120879120879,
+        "n": 150,
+        "n_attack": 118,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 32,
+          "fp": 0,
+          "fn": 0,
+          "tp": 118
+        },
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      "curves_test": {
+        "roc": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0625,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.9915254237288136,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pr": {
+          "precision": [
+            0.7866666666666666,
+            0.9833333333333333,
+            0.9915966386554622,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recall": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9915254237288136,
+            0.0
+          ]
+        }
+      },
+      "per_attack_test": {
+        "DoS Hulk": {
+          "records": 80,
+          "true_positives": 80,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "reliable": true,
+          "poor_detection": false
+        },
+        "PortScan": {
+          "records": 30,
+          "true_positives": 30,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "reliable": true,
+          "poor_detection": false
+        },
+        "SSH-Patator": {
+          "records": 8,
+          "true_positives": 8,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "reliable": false,
+          "poor_detection": false
+        }
+      },
+      "feature_importance_native": {
+        "method": "model_native",
+        "features": [
+          {
+            "rank": 1,
+            "feature": "fwd_bwd_byte_ratio",
+            "importance": 0.1830831981920806,
+            "relative_importance": 0.1830831981920806
+          },
+          {
+            "rank": 2,
+            "feature": "bytes_per_sec",
+            "importance": 0.17499999999999857,
+            "relative_importance": 0.17499999999999857
+          },
+          {
+            "rank": 3,
+            "feature": "avg_packet_size",
+            "importance": 0.15733471965205786,
+            "relative_importance": 0.15733471965205786
+          },
+          {
+            "rank": 4,
+            "feature": "iat_mean_ms",
+            "importance": 0.0923342436572466,
+            "relative_importance": 0.0923342436572466
+          },
+          {
+            "rank": 5,
+            "feature": "syn_per_packet",
+            "importance": 0.07752310613173077,
+            "relative_importance": 0.07752310613173077
+          },
+          {
+            "rank": 6,
+            "feature": "flow_duration_s",
+            "importance": 0.06774709272643151,
+            "relative_importance": 0.06774709272643151
+          },
+          {
+            "rank": 7,
+            "feature": "active_mean_s",
+            "importance": 0.06582613267046114,
+            "relative_importance": 0.06582613267046114
+          },
+          {
+            "rank": 8,
+            "feature": "packet_size_std",
+            "importance": 0.051940827417628996,
+            "relative_importance": 0.051940827417628996
+          },
+          {
+            "rank": 9,
+            "feature": "total_bytes",
+            "importance": 0.05135797338353711,
+            "relative_importance": 0.05135797338353711
+          },
+          {
+            "rank": 10,
+            "feature": "total_packets",
+            "importance": 0.03412353118082951,
+            "relative_importance": 0.03412353118082951
+          },
+          {
+            "rank": 11,
+            "feature": "iat_std_ms",
+            "importance": 0.015985159553620083,
+            "relative_importance": 0.015985159553620083
+          },
+          {
+            "rank": 12,
+            "feature": "fin_per_packet",
+            "importance": 0.012654129537393663,
+            "relative_importance": 0.012654129537393663
+          },
+          {
+            "rank": 13,
+            "feature": "fwd_bwd_pkt_ratio",
+            "importance": 0.006871504824226641,
+            "relative_importance": 0.006871504824226641
+          },
+          {
+            "rank": 14,
+            "feature": "iat_max_s",
+            "importance": 0.006097116325449007,
+            "relative_importance": 0.006097116325449007
+          },
+          {
+            "rank": 15,
+            "feature": "psh_per_packet",
+            "importance": 0.0021212647473056482,
+            "relative_importance": 0.0021212647473056482
+          },
+          {
+            "rank": 16,
+            "feature": "packets_per_sec",
+            "importance": 1.095068438298529e-15,
+            "relative_importance": 1.095068438298529e-15
+          },
+          {
+            "rank": 17,
+            "feature": "init_win_fwd",
+            "importance": 8.9386066123832e-16,
+            "relative_importance": 8.9386066123832e-16
+          },
+          {
+            "rank": 18,
+            "feature": "ack_per_packet",
+            "importance": 3.0910273578725383e-16,
+            "relative_importance": 3.0910273578725383e-16
+          },
+          {
+            "rank": 19,
+            "feature": "rst_per_packet",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 20,
+            "feature": "init_win_bwd",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 21,
+            "feature": "idle_mean_s",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          }
+        ]
+      },
+      "feature_importance_permutation_validation": {
+        "method": "permutation_pr_auc_drop",
+        "features": [
+          {
+            "rank": 1,
+            "feature": "flow_duration_s",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 2,
+            "feature": "total_packets",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 3,
+            "feature": "total_bytes",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 4,
+            "feature": "packets_per_sec",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 5,
+            "feature": "bytes_per_sec",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 6,
+            "feature": "fwd_bwd_pkt_ratio",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 7,
+            "feature": "fwd_bwd_byte_ratio",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 8,
+            "feature": "avg_packet_size",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 9,
+            "feature": "packet_size_std",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 10,
+            "feature": "iat_mean_ms",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 11,
+            "feature": "iat_std_ms",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 12,
+            "feature": "iat_max_s",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 13,
+            "feature": "syn_per_packet",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 14,
+            "feature": "rst_per_packet",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 15,
+            "feature": "fin_per_packet",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 16,
+            "feature": "psh_per_packet",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 17,
+            "feature": "ack_per_packet",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 18,
+            "feature": "init_win_fwd",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 19,
+            "feature": "init_win_bwd",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 20,
+            "feature": "active_mean_s",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 21,
+            "feature": "idle_mean_s",
+            "importance": 0.0,
+            "relative_importance": null
+          }
+        ]
+      }
+    },
+    "ExtraTrees": {
+      "kind": "supervised",
+      "status": "evaluated",
+      "model_version": "ExtraTrees-30e802cc06",
+      "dataset_size": 750,
+      "n_features": 21,
+      "training_time_s": 0.03848427299999457,
+      "training_rows_used": 450,
+      "prediction_time_s_test": 0.0031764319999751933,
+      "prediction_time_per_row_ms": 0.021176213333167954,
+      "threshold": {
+        "method": "max_f1",
+        "threshold": 0.018052715247384846,
+        "validation_metrics": {
+          "threshold": 0.018052715247384846,
+          "n": 150,
+          "n_attack": 118,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "confusion_matrix": {
+            "tn": 32,
+            "fp": 0,
+            "fn": 0,
+            "tp": 118
+          },
+          "f1_score": 1.0,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        },
+        "note": null,
+        "params": {
+          "min_recall": 0.9,
+          "min_precision": 0.9,
+          "target_fpr": 0.01
+        }
+      },
+      "train": {
+        "threshold": 0.018052715247384846,
+        "n": 450,
+        "n_attack": 354,
+        "accuracy": 0.9977777777777778,
+        "precision": 0.9971830985915493,
+        "recall": 1.0,
+        "specificity": 0.9895833333333334,
+        "false_positive_rate": 0.010416666666666666,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 95,
+          "fp": 1,
+          "fn": 0,
+          "tp": 354
+        },
+        "f1_score": 0.998589562764457,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      "validation": {
+        "threshold": 0.018052715247384846,
+        "n": 150,
+        "n_attack": 118,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 32,
+          "fp": 0,
+          "fn": 0,
+          "tp": 118
+        },
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      "test": {
+        "threshold": 0.018052715247384846,
+        "n": 150,
+        "n_attack": 118,
+        "accuracy": 0.9933333333333333,
+        "precision": 0.9915966386554622,
+        "recall": 1.0,
+        "specificity": 0.96875,
+        "false_positive_rate": 0.03125,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 31,
+          "fp": 1,
+          "fn": 0,
+          "tp": 118
+        },
+        "f1_score": 0.9957805907172996,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      "curves_test": {
+        "roc": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.03125,
+            0.125,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.9745762711864406,
+            0.9915254237288136,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pr": {
+          "precision": [
+            0.7866666666666666,
+            0.9672131147540983,
+            0.9915966386554622,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recall": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9915254237288136,
+            0.9745762711864406,
+            0.0
+          ]
+        }
+      },
+      "per_attack_test": {
+        "DoS Hulk": {
+          "records": 80,
+          "true_positives": 80,
+          "false_negatives": 0,
+          "precision": 0.9876543209876543,
+          "recall": 1.0,
+          "f1_score": 0.9937888198757764,
+          "reliable": true,
+          "poor_detection": false
+        },
+        "PortScan": {
+          "records": 30,
+          "true_positives": 30,
+          "false_negatives": 0,
+          "precision": 0.967741935483871,
+          "recall": 1.0,
+          "f1_score": 0.9836065573770492,
+          "reliable": true,
+          "poor_detection": false
+        },
+        "SSH-Patator": {
+          "records": 8,
+          "true_positives": 8,
+          "false_negatives": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1_score": 0.9411764705882353,
+          "reliable": false,
+          "poor_detection": false
+        }
+      },
+      "feature_importance_native": {
+        "method": "model_native",
+        "features": [
+          {
+            "rank": 1,
+            "feature": "bytes_per_sec",
+            "importance": 0.17963661655045846,
+            "relative_importance": 0.17963661655045846
+          },
+          {
+            "rank": 2,
+            "feature": "packet_size_std",
+            "importance": 0.1665917250790874,
+            "relative_importance": 0.1665917250790874
+          },
+          {
+            "rank": 3,
+            "feature": "syn_per_packet",
+            "importance": 0.15958718816787204,
+            "relative_importance": 0.15958718816787204
+          },
+          {
+            "rank": 4,
+            "feature": "avg_packet_size",
+            "importance": 0.12411544391825755,
+            "relative_importance": 0.12411544391825755
+          },
+          {
+            "rank": 5,
+            "feature": "fwd_bwd_pkt_ratio",
+            "importance": 0.06433536815656071,
+            "relative_importance": 0.06433536815656071
+          },
+          {
+            "rank": 6,
+            "feature": "iat_mean_ms",
+            "importance": 0.06265536910919536,
+            "relative_importance": 0.06265536910919536
+          },
+          {
+            "rank": 7,
+            "feature": "total_bytes",
+            "importance": 0.050307332535409276,
+            "relative_importance": 0.050307332535409276
+          },
+          {
+            "rank": 8,
+            "feature": "total_packets",
+            "importance": 0.03921786061067389,
+            "relative_importance": 0.03921786061067389
+          },
+          {
+            "rank": 9,
+            "feature": "psh_per_packet",
+            "importance": 0.03907091407720849,
+            "relative_importance": 0.03907091407720849
+          },
+          {
+            "rank": 10,
+            "feature": "fin_per_packet",
+            "importance": 0.02581696416866815,
+            "relative_importance": 0.02581696416866815
+          },
+          {
+            "rank": 11,
+            "feature": "fwd_bwd_byte_ratio",
+            "importance": 0.022535141440206057,
+            "relative_importance": 0.022535141440206057
+          },
+          {
+            "rank": 12,
+            "feature": "ack_per_packet",
+            "importance": 0.018338765492427193,
+            "relative_importance": 0.018338765492427193
+          },
+          {
+            "rank": 13,
+            "feature": "init_win_fwd",
+            "importance": 0.016868531355975123,
+            "relative_importance": 0.016868531355975123
+          },
+          {
+            "rank": 14,
+            "feature": "flow_duration_s",
+            "importance": 0.014993523339320686,
+            "relative_importance": 0.014993523339320686
+          },
+          {
+            "rank": 15,
+            "feature": "active_mean_s",
+            "importance": 0.009661576968104968,
+            "relative_importance": 0.009661576968104968
+          },
+          {
+            "rank": 16,
+            "feature": "rst_per_packet",
+            "importance": 0.004197870358290971,
+            "relative_importance": 0.004197870358290971
+          },
+          {
+            "rank": 17,
+            "feature": "init_win_bwd",
+            "importance": 0.001061307175598017,
+            "relative_importance": 0.001061307175598017
+          },
+          {
+            "rank": 18,
+            "feature": "packets_per_sec",
+            "importance": 0.0010085014966852565,
+            "relative_importance": 0.0010085014966852565
+          },
+          {
+            "rank": 19,
+            "feature": "iat_max_s",
+            "importance": 4.3286643102327435e-16,
+            "relative_importance": 4.3286643102327435e-16
+          },
+          {
+            "rank": 20,
+            "feature": "iat_std_ms",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 21,
+            "feature": "idle_mean_s",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          }
+        ]
+      },
+      "feature_importance_permutation_validation": {
+        "method": "permutation_pr_auc_drop",
+        "features": [
+          {
+            "rank": 1,
+            "feature": "flow_duration_s",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 2,
+            "feature": "total_packets",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 3,
+            "feature": "total_bytes",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 4,
+            "feature": "packets_per_sec",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 5,
+            "feature": "bytes_per_sec",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 6,
+            "feature": "fwd_bwd_pkt_ratio",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 7,
+            "feature": "fwd_bwd_byte_ratio",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 8,
+            "feature": "avg_packet_size",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 9,
+            "feature": "packet_size_std",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 10,
+            "feature": "iat_mean_ms",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 11,
+            "feature": "iat_std_ms",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 12,
+            "feature": "iat_max_s",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 13,
+            "feature": "syn_per_packet",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 14,
+            "feature": "rst_per_packet",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 15,
+            "feature": "fin_per_packet",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 16,
+            "feature": "psh_per_packet",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 17,
+            "feature": "ack_per_packet",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 18,
+            "feature": "init_win_fwd",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 19,
+            "feature": "init_win_bwd",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 20,
+            "feature": "active_mean_s",
+            "importance": 0.0,
+            "relative_importance": null
+          },
+          {
+            "rank": 21,
+            "feature": "idle_mean_s",
+            "importance": 0.0,
+            "relative_importance": null
+          }
+        ]
+      }
+    },
+    "IsolationForest": {
+      "kind": "anomaly",
+      "status": "evaluated",
+      "model_version": "IsolationForest-1787d69819",
+      "dataset_size": 750,
+      "n_features": 21,
+      "training_time_s": 0.035868765999993,
+      "training_rows_used": 96,
+      "prediction_time_s_test": 0.0032542719999923975,
+      "prediction_time_per_row_ms": 0.021695146666615983,
+      "threshold": {
+        "method": "max_f1",
+        "threshold": 0.5597362329377412,
+        "validation_metrics": {
+          "threshold": 0.5597362329377412,
+          "n": 150,
+          "n_attack": 118,
+          "accuracy": 0.9533333333333334,
+          "precision": 0.9512195121951219,
+          "recall": 0.9915254237288136,
+          "specificity": 0.8125,
+          "false_positive_rate": 0.1875,
+          "false_negative_rate": 0.00847457627118644,
+          "confusion_matrix": {
+            "tn": 26,
+            "fp": 6,
+            "fn": 1,
+            "tp": 117
+          },
+          "f1_score": 0.970954356846473,
+          "roc_auc": 0.8328919491525424,
+          "pr_auc": 0.9333039263307764
+        },
+        "note": null,
+        "params": {
+          "min_recall": 0.9,
+          "min_precision": 0.9,
+          "target_fpr": 0.01
+        }
+      },
+      "train": {
+        "threshold": 0.5597362329377412,
+        "n": 450,
+        "n_attack": 354,
+        "accuracy": 0.9755555555555555,
+        "precision": 0.9830985915492958,
+        "recall": 0.9858757062146892,
+        "specificity": 0.9375,
+        "false_positive_rate": 0.0625,
+        "false_negative_rate": 0.014124293785310734,
+        "confusion_matrix": {
+          "tn": 90,
+          "fp": 6,
+          "fn": 5,
+          "tp": 349
+        },
+        "f1_score": 0.9844851904090268,
+        "roc_auc": 0.9567443502824858,
+        "pr_auc": 0.9801987704451744
+      },
+      "validation": {
+        "threshold": 0.5597362329377412,
+        "n": 150,
+        "n_attack": 118,
+        "accuracy": 0.9533333333333334,
+        "precision": 0.9512195121951219,
+        "recall": 0.9915254237288136,
+        "specificity": 0.8125,
+        "false_positive_rate": 0.1875,
+        "false_negative_rate": 0.00847457627118644,
+        "confusion_matrix": {
+          "tn": 26,
+          "fp": 6,
+          "fn": 1,
+          "tp": 117
+        },
+        "f1_score": 0.970954356846473,
+        "roc_auc": 0.8328919491525424,
+        "pr_auc": 0.9333039263307764
+      },
+      "test": {
+        "threshold": 0.5597362329377412,
+        "n": 150,
+        "n_attack": 118,
+        "accuracy": 0.9866666666666667,
+        "precision": 0.9915254237288136,
+        "recall": 0.9915254237288136,
+        "specificity": 0.96875,
+        "false_positive_rate": 0.03125,
+        "false_negative_rate": 0.00847457627118644,
+        "confusion_matrix": {
+          "tn": 31,
+          "fp": 1,
+          "fn": 1,
+          "tp": 117
+        },
+        "f1_score": 0.9915254237288136,
+        "roc_auc": 0.9666313559322034,
+        "pr_auc": 0.9795193536311956
+      },
+      "curves_test": {
+        "roc": {
+          "fpr": [
+            0.0,
+            0.03125,
+            0.03125,
+            0.03125,
+            0.03125,
+            0.03125,
+            0.03125,
+            0.03125,
+            0.28125,
+            0.28125,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.0,
+            0.01694915254237288,
+            0.03389830508474576,
+            0.711864406779661,
+            0.7288135593220338,
+            0.9830508474576272,
+            0.9915254237288136,
+            0.9915254237288136,
+            1.0,
+            1.0
+          ]
+        },
+        "pr": {
+          "precision": [
+            0.7866666666666666,
+            0.7919463087248322,
+            0.7972972972972973,
+            0.8027210884353742,
+            0.8082191780821918,
+            0.8137931034482758,
+            0.8194444444444444,
+            0.8251748251748252,
+            0.8309859154929577,
+            0.8368794326241135,
+            0.8428571428571429,
+            0.8489208633093526,
+            0.855072463768116,
+            0.8613138686131386,
+            0.8676470588235294,
+            0.8740740740740741,
+            0.8805970149253731,
+            0.8872180451127819,
+            0.8939393939393939,
+            0.9007633587786259,
+            0.9076923076923077,
+            0.9147286821705426,
+            0.921875,
+            0.9291338582677166,
+            0.9285714285714286,
+            0.9915254237288136,
+            0.9914529914529915,
+            0.9885057471264368,
+            0.9883720930232558,
+            0.9882352941176471,
+            0.8,
+            0.75,
+            0.6666666666666666,
+            0.0,
+            1.0
+          ],
+          "recall": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9915254237288136,
+            0.9915254237288136,
+            0.9830508474576272,
+            0.7288135593220338,
+            0.7203389830508474,
+            0.711864406779661,
+            0.03389830508474576,
+            0.025423728813559324,
+            0.01694915254237288,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "per_attack_test": {
+        "DoS Hulk": {
+          "records": 80,
+          "true_positives": 80,
+          "false_negatives": 0,
+          "precision": 0.9876543209876543,
+          "recall": 1.0,
+          "f1_score": 0.9937888198757764,
+          "reliable": true,
+          "poor_detection": false
+        },
+        "PortScan": {
+          "records": 30,
+          "true_positives": 30,
+          "false_negatives": 0,
+          "precision": 0.967741935483871,
+          "recall": 1.0,
+          "f1_score": 0.9836065573770492,
+          "reliable": true,
+          "poor_detection": false
+        },
+        "SSH-Patator": {
+          "records": 8,
+          "true_positives": 7,
+          "false_negatives": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1_score": 0.875,
+          "reliable": false,
+          "poor_detection": false
+        }
+      },
+      "feature_importance_native": null,
+      "feature_importance_permutation_validation": {
+        "method": "permutation_pr_auc_drop",
+        "features": [
+          {
+            "rank": 1,
+            "feature": "fin_per_packet",
+            "importance": 0.04193795627086196,
+            "relative_importance": 0.11431451614650066
+          },
+          {
+            "rank": 2,
+            "feature": "iat_mean_ms",
+            "importance": 0.037460841608795994,
+            "relative_importance": 0.10211079327023673
+          },
+          {
+            "rank": 3,
+            "feature": "fwd_bwd_pkt_ratio",
+            "importance": 0.02977196791640706,
+            "relative_importance": 0.08115245495302874
+          },
+          {
+            "rank": 4,
+            "feature": "init_win_bwd",
+            "importance": 0.02890804714326791,
+            "relative_importance": 0.07879757898977326
+          },
+          {
+            "rank": 5,
+            "feature": "ack_per_packet",
+            "importance": 0.02521102868923475,
+            "relative_importance": 0.06872024300735394
+          },
+          {
+            "rank": 6,
+            "feature": "packets_per_sec",
+            "importance": 0.023237642985107665,
+            "relative_importance": 0.06334118661078737
+          },
+          {
+            "rank": 7,
+            "feature": "packet_size_std",
+            "importance": 0.02290900840491228,
+            "relative_importance": 0.062445394198267126
+          },
+          {
+            "rank": 8,
+            "feature": "flow_duration_s",
+            "importance": 0.022129982143543427,
+            "relative_importance": 0.060321923765930596
+          },
+          {
+            "rank": 9,
+            "feature": "avg_packet_size",
+            "importance": 0.02186563806220554,
+            "relative_importance": 0.05960137444876401
+          },
+          {
+            "rank": 10,
+            "feature": "psh_per_packet",
+            "importance": 0.020222364945910943,
+            "relative_importance": 0.055122139219166394
+          },
+          {
+            "rank": 11,
+            "feature": "active_mean_s",
+            "importance": 0.018356136267992908,
+            "relative_importance": 0.05003517153392542
+          },
+          {
+            "rank": 12,
+            "feature": "total_bytes",
+            "importance": 0.01633189122283434,
+            "relative_importance": 0.044517482703198406
+          },
+          {
+            "rank": 13,
+            "feature": "init_win_fwd",
+            "importance": 0.012212501639442763,
+            "relative_importance": 0.03328884714444746
+          },
+          {
+            "rank": 14,
+            "feature": "total_packets",
+            "importance": 0.01153081387560082,
+            "relative_importance": 0.03143070206977379
+          },
+          {
+            "rank": 15,
+            "feature": "iat_std_ms",
+            "importance": 0.01025608881438882,
+            "relative_importance": 0.027956055435800535
+          },
+          {
+            "rank": 16,
+            "feature": "bytes_per_sec",
+            "importance": 0.007583524784755125,
+            "relative_importance": 0.020671178177001325
+          },
+          {
+            "rank": 17,
+            "feature": "iat_max_s",
+            "importance": 0.007387787341436169,
+            "relative_importance": 0.020137636890910905
+          },
+          {
+            "rank": 18,
+            "feature": "fwd_bwd_byte_ratio",
+            "importance": 0.006725986576225962,
+            "relative_importance": 0.018333699813677794
+          },
+          {
+            "rank": 19,
+            "feature": "syn_per_packet",
+            "importance": 0.0028254528091724795,
+            "relative_importance": 0.007701621621455435
+          },
+          {
+            "rank": 20,
+            "feature": "rst_per_packet",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          },
+          {
+            "rank": 21,
+            "feature": "idle_mean_s",
+            "importance": 0.0,
+            "relative_importance": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Split is random-stratified: no time/scenario hold-out was used, so results can be optimistic versus new capture days or unseen attack families.",
+    "Test partition has only 150 rows; metrics have wide uncertainty.",
+    "Identical feature rows appear in more than one partition ({'train_val_duplicate_rows': 120, 'train_test_duplicate_rows': 118, 'val_test_duplicate_rows': 118}); test results are inflated by near-memorisation. De-duplicate or use a time/scenario split before quoting performance."
+  ],
+  "imbalance_comparison": {
+    "none": {
+      "train_rows_used": 450,
+      "threshold": 0.09749999999999999,
+      "validation": {
+        "threshold": 0.09749999999999999,
+        "n": 150,
+        "n_attack": 118,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 32,
+          "fp": 0,
+          "fn": 0,
+          "tp": 118
+        },
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      "test": {
+        "threshold": 0.09749999999999999,
+        "n": 150,
+        "n_attack": 118,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 32,
+          "fp": 0,
+          "fn": 0,
+          "tp": 118
+        },
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      }
+    },
+    "class_weight": {
+      "train_rows_used": 450,
+      "threshold": 0.05879120879120879,
+      "validation": {
+        "threshold": 0.05879120879120879,
+        "n": 150,
+        "n_attack": 118,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 32,
+          "fp": 0,
+          "fn": 0,
+          "tp": 118
+        },
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      "test": {
+        "threshold": 0.05879120879120879,
+        "n": 150,
+        "n_attack": 118,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 32,
+          "fp": 0,
+          "fn": 0,
+          "tp": 118
+        },
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      }
+    },
+    "random_undersample": {
+      "train_rows_used": 192,
+      "threshold": 0.02,
+      "validation": {
+        "threshold": 0.02,
+        "n": 150,
+        "n_attack": 118,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 32,
+          "fp": 0,
+          "fn": 0,
+          "tp": 118
+        },
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      "test": {
+        "threshold": 0.02,
+        "n": 150,
+        "n_attack": 118,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 32,
+          "fp": 0,
+          "fn": 0,
+          "tp": 118
+        },
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      }
+    },
+    "random_oversample": {
+      "train_rows_used": 708,
+      "threshold": 0.008333333333333333,
+      "validation": {
+        "threshold": 0.008333333333333333,
+        "n": 150,
+        "n_attack": 118,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 32,
+          "fp": 0,
+          "fn": 0,
+          "tp": 118
+        },
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      "test": {
+        "threshold": 0.008333333333333333,
+        "n": 150,
+        "n_attack": 118,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 32,
+          "fp": 0,
+          "fn": 0,
+          "tp": 118
+        },
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      }
+    },
+    "smote": {
+      "status": "unavailable",
+      "reason": "imbalanced-learn is not installed"
+    },
+    "_note": "Single reference model (RandomForest) and single seed: differences between strategies are indicative, not statistically established. Resampling is not assumed to help."
+  },
+  "note_train_vs_test": "'train' metrics are in-sample and must not be presented as independent performance."
+}

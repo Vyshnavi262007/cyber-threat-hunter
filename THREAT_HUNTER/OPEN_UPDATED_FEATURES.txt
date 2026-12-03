@@ -1,0 +1,27 @@
+IMPORTANT: HOW TO SEE THE NEW FEATURES
+
+1. Extract this ZIP into a NEW folder (do not merge it into the old folder).
+2. Open the NEW folder named threat-hunter.
+3. Start backend using START_BACKEND.bat.
+4. Start frontend using START_FRONTEND.bat.
+5. Open http://localhost:5173 and press Ctrl+F5 for a hard refresh.
+6. Look immediately BELOW the dark-blue page header. There is a navigation bar:
+   Overview | Alerts | AI Agents | Hybrid Cloud | Investigations
+7. Click AI Agents, then click "Run agent workflow".
+   Six agent modules execute and their structured results are saved by the backend.
+8. Click Hybrid Cloud to import AWS VPC Flow Logs exports or run the configured
+   one-shot CloudWatch collector.
+
+If the navigation does not appear, you are almost certainly running the OLD
+frontend folder or an old Vite process. Stop old Vite terminals with Ctrl+C,
+then run START_FRONTEND.bat from THIS extracted folder.
+
+HONEST LIMITATIONS
+- The six agents are deterministic software modules, not six independent LLMs.
+- AWS export import works without credentials. Live CloudWatch collection requires
+  AWS credentials and configuration.
+- AWS flow records are normalized and stored separately; they are not scored by
+  the CICIDS2017 Isolation Forest because the schemas differ.
+- No automatic blocking, isolation or quarantine is performed.
+- No system can guarantee 100% attack detection. Existing CICIDS2017 recall is low
+  and is reported honestly in Model evaluation.

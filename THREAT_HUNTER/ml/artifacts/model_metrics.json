@@ -1,0 +1,120 @@
+{
+  "accuracy": 0.9890802688303318,
+  "precision": 0.9499971768957145,
+  "recall": 0.9879278961893019,
+  "f1_score": 0.9685913303782165,
+  "roc_auc": 0.9988784001673665,
+  "pr_auc": 0.9949478009257287,
+  "false_positive_rate": 0.010682982260169702,
+  "threshold": 0.4265834002987311,
+  "confusion_matrix": {
+    "tn": 410063,
+    "fp": 4428,
+    "fn": 1028,
+    "tp": 84127
+  },
+  "model": "HistGradientBoosting",
+  "model_version": "20261102024226",
+  "dataset_name": "CICIDS2017",
+  "evaluation_samples": 499646,
+  "attack_evaluation_samples": 85155,
+  "evaluation_method": "Held-out blocked-chronological TEST split (last 20% of every file/label group). Threshold tuned on the validation split only; test split never used for fitting or tuning.",
+  "per_attack_recall": {
+    "Bot": {
+      "n": 390,
+      "detected": 0,
+      "recall": 0.0,
+      "reliable": true
+    },
+    "DDoS": {
+      "n": 25603,
+      "detected": 25557,
+      "recall": 0.9982033355466157,
+      "reliable": true
+    },
+    "DoS GoldenEye": {
+      "n": 2058,
+      "detected": 2058,
+      "recall": 1.0,
+      "reliable": true
+    },
+    "DoS Hulk": {
+      "n": 34570,
+      "detected": 34032,
+      "recall": 0.9844373734451837,
+      "reliable": true
+    },
+    "DoS Slowhttptest": {
+      "n": 1046,
+      "detected": 1042,
+      "recall": 0.9961759082217974,
+      "reliable": true
+    },
+    "DoS slowloris": {
+      "n": 1077,
+      "detected": 1070,
+      "recall": 0.9935004642525533,
+      "reliable": true
+    },
+    "FTP-Patator": {
+      "n": 1187,
+      "detected": 1176,
+      "recall": 0.9907329401853412,
+      "reliable": true
+    },
+    "Heartbleed": {
+      "n": 3,
+      "detected": 3,
+      "recall": 1.0,
+      "reliable": false
+    },
+    "Infiltration": {
+      "n": 8,
+      "detected": 7,
+      "recall": 0.875,
+      "reliable": false
+    },
+    "PortScan": {
+      "n": 18139,
+      "detected": 18115,
+      "recall": 0.998676884061966,
+      "reliable": true
+    },
+    "SSH-Patator": {
+      "n": 644,
+      "detected": 641,
+      "recall": 0.9953416149068323,
+      "reliable": true
+    },
+    "Web Attack - Brute Force": {
+      "n": 294,
+      "detected": 294,
+      "recall": 1.0,
+      "reliable": true
+    },
+    "Web Attack - Sql Injection": {
+      "n": 5,
+      "detected": 5,
+      "recall": 1.0,
+      "reliable": false
+    },
+    "Web Attack - XSS": {
+      "n": 131,
+      "detected": 127,
+      "recall": 0.9694656488549618,
+      "reliable": true
+    }
+  },
+  "before": {
+    "model": "Isolation Forest (original artifact)",
+    "accuracy": 0.8337823178810598,
+    "precision": 0.7214390911003576,
+    "recall": 0.040267747049497975,
+    "f1_score": 0.07627797303910665,
+    "roc_auc": 0.9059097565776533,
+    "pr_auc": 0.6235423061682555,
+    "false_positive_rate": 0.0031942792485240936
+  },
+  "timestamp_utc": "2026-11-02T02:42:26+00:00",
+  "limitations": "Offline CICIDS2017 results do not prove real-world or zero-day detection. Scores are ranking scores, not calibrated probabilities. See evaluation_report.json for per-model and leave-one-family-out results."
+}
